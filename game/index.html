@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Foundry — a falling-sand physics sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>EMBERFALL FOUNDRY</h1>
+    <p class="tagline">A falling-sand physics sandbox — pour, burn, flood, grow, explode.</p>
+  </div>
+  <div class="controls">
+    <label class="trial-picker">Challenge
+      <select id="trial-select"></select>
+    </label>
+    <button id="free-btn" class="btn">Free Play</button>
+    <button id="pause-btn" class="btn">Pause</button>
+    <button id="clear-btn" class="btn">Clear</button>
+    <button id="sound-btn" class="btn">Sound: on</button>
+  </div>
+</header>
+
+<main class="layout">
+  <aside class="sidebar">
+    <section>
+      <h2>Materials</h2>
+      <div id="materials" class="materials"></div>
+    </section>
+    <section>
+      <h2>Tools</h2>
+      <div id="tools" class="tools"></div>
+    </section>
+    <section>
+      <h2>Brush</h2>
+      <label class="brush-row">
+        <input id="brush" type="range" min="1" max="20" value="6">
+        <span id="brush-value">6 px</span>
+      </label>
+      <p class="hint">Keys 1–0 and Q pick materials. P paint, E erase, W wind, I ignite, R freeze.
+      [ ] resize the brush. Space pauses. C clears. G returns to Free Play.</p>
+    </section>
+    <section class="goal">
+      <h2 id="goal-title">Free Play</h2>
+      <p id="goal-text">No goal — build, burn and break whatever you like.</p>
+      <p id="goal-hint" class="hint"></p>
+      <div class="progress"><div id="progress-fill"></div></div>
+      <div class="progress-row"><span id="progress-label">—</span><span id="stars">☆☆☆</span></div>
+    </section>
+  </aside>
+
+  <section class="stage">
+    <canvas id="game-canvas" width="1280" height="800"></canvas>
+    <div class="stats">
+      <span id="stat-particles">0 particles</span>
+      <span id="stat-steps">0 steps</span>
+      <span id="stat-fps">0 fps</span>
+      <span class="credit">Sand, water, oil, fire, steam, lava, acid, powder, ice, seed &amp; vine — every grain simulated.</span>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
